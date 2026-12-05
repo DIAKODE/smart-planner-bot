@@ -34,7 +34,7 @@ export default {
         display: "standalone",
         background_color: "#020617",
         theme_color: "#020617",
-        icons: [{ src: "[https://cdn-icons-png.flaticon.com/512/1442/1442912.png](https://cdn-icons-png.flaticon.com/512/1442/1442912.png)", sizes: "512x512", type: "image/png" }]
+        icons: [{ src: "https://cdn-icons-png.flaticon.com/512/1442/1442912.png", sizes: "512x512", type: "image/png" }]
       };
       return new Response(JSON.stringify(manifest), { headers: { "Content-Type": "application/json" } });
     }
@@ -725,7 +725,7 @@ async function sendMessage(env, chat_id, text, reply_markup = null) {
 }
 
 async function sendTelegramRequest(env, method, payload) {
-  return fetch(`[https://api.telegram.org/bot$](https://api.telegram.org/bot$){env.BOT_TOKEN}/${method}`, {
+  return fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
@@ -740,9 +740,9 @@ function getSetupUI(origin) {
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>راه‌اندازی خودکار ربات</title>
-      <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+      <script src="https://cdn.tailwindcss.com"></script>
       <style>
-          @import url('[https://cdn.fontcdn.ir/Font/Persian/Vazir/Vazir.css](https://cdn.fontcdn.ir/Font/Persian/Vazir/Vazir.css)');
+          @import url('https://cdn.fontcdn.ir/Font/Persian/Vazir/Vazir.css');
           body { font-family: 'Vazir', sans-serif; background: #020617; color: #fff; }
           .panel { background: rgba(255,255,255,0.04); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); }
           .btn { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
@@ -804,15 +804,15 @@ function getHtmlUI(tz, hasPin, disableWebAuth) {
       <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
       <meta name="apple-mobile-web-app-capable" content="yes">
       <meta name="theme-color" id="meta-theme-color" content="#020617">
-      <link rel="icon" href="[https://cdn-icons-png.flaticon.com/512/1442/1442912.png](https://cdn-icons-png.flaticon.com/512/1442/1442912.png)" type="image/png">
+      <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1442/1442912.png" type="image/png">
       <link rel="manifest" href="/manifest.json">
       <title>Smart Planner</title>
-      <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-      <script src="[https://telegram.org/js/telegram-web-app.js](https://telegram.org/js/telegram-web-app.js)"></script>
-      <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap)" rel="stylesheet">
-      <script src="[https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js](https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js)"></script>
+      <script src="https://cdn.tailwindcss.com"></script>
+      <script src="https://telegram.org/js/telegram-web-app.js"></script>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+      <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
       <style>
-          @import url('[https://cdn.fontcdn.ir/Font/Persian/Vazir/Vazir.css](https://cdn.fontcdn.ir/Font/Persian/Vazir/Vazir.css)');
+          @import url('https://cdn.fontcdn.ir/Font/Persian/Vazir/Vazir.css');
 
           body[data-theme="aurora"] {
               color-scheme: dark;
@@ -920,8 +920,9 @@ function getHtmlUI(tz, hasPin, disableWebAuth) {
           .date-btn { background: var(--card); border: 1px solid var(--card-border); color: var(--text-muted); }
           .date-btn.selected { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; box-shadow: 0 10px 22px var(--accent-soft); transform: scale(1.05); }
 
+          input[type="time"] { position: relative; }
           input[type="time"]::-webkit-calendar-picker-indicator { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
-          .time-wrapper { position: relative; display: flex; align-items: center; justify-content: center; min-width: 72px; }
+          .time-wrapper { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; min-width: 72px; }
           .time-empty { color: transparent !important; }
 
           .modal-box { background: var(--modal-bg); border: 1px solid var(--panel-border); backdrop-filter: blur(24px); }
@@ -963,10 +964,10 @@ function getHtmlUI(tz, hasPin, disableWebAuth) {
               <input type="hidden" id="editId">
               <input type="text" id="editTitle" class="glass-input w-full px-4 py-3 rounded-2xl text-sm focus:outline-none" style="color: var(--text);">
               <div class="grid grid-cols-2 gap-2.5">
-                  <div class="glass-input rounded-2xl px-3 py-2.5 flex items-center justify-between">
-                      <span class="text-xs" style="color: var(--text-muted);">⏰</span>
-                      <input type="time" id="editTime" class="bg-transparent text-sm focus:outline-none w-full text-center" style="color: var(--accent-text);">
-                  </div>
+                  <label class="glass-input relative overflow-hidden rounded-2xl px-3 py-2.5 flex items-center justify-between cursor-pointer">
+                      <span class="text-xs pointer-events-none" style="color: var(--text-muted);">⏰</span>
+                      <input type="time" id="editTime" class="relative bg-transparent text-sm focus:outline-none w-full text-center" style="color: var(--accent-text);">
+                  </label>
                   <select id="editCategory" class="glass-input rounded-2xl px-3 py-2.5 text-xs font-bold focus:outline-none" style="color: var(--text);">
                       <option value="general">📌 عمومی</option>
                       <option value="work">💻 کاری</option>
@@ -1009,7 +1010,7 @@ function getHtmlUI(tz, hasPin, disableWebAuth) {
                   <div class="relative">
                       <input type="date" id="native-date" onchange="pickNativeDate(this.value)" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer z-10">
                       <button class="icon-btn p-2 rounded-xl">
-                          <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/></svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/></svg>
                       </button>
                   </div>
               </div>
